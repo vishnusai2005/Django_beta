@@ -1,22 +1,15 @@
-from django.shortcuts import render, HttpResponse 
+from django.shortcuts import render, HttpResponse , redirect
 from .models import Product
-from .forms import ProductForm 
-# Create your views here.
+from .forms import ProductForm
 def add_product(request):
     if request.method == 'POST':
         form = ProductForm(request.POST)
         if form.is_valid():
-            data = form.cleaned_data 
-            Product.objects.create(
-                title = data['title'],
-                brand = data['brand'],
-                price = data['price'],
-                imageUrl = data['imageUrl'],
-                rating = data['rating'],
-               
-            )
-            return HttpResponse("Product added successfully!")
+            form.save()
+        return redirect('add_product')
 
-    form = ProductForm()
+
+    form = ProductForm() 
     return render(request, 'products/add_product.html', {'form': form})
-    
+
+     
